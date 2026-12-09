@@ -261,7 +261,10 @@ import Testing
         let writer = JSONLWriter(dir: paths.logsDir)
         let now = Date()
         writer.append(Event(ts: now.addingTimeInterval(-60), kind: "recorder_started", fields: ["interval": 15]))
-        writer.append(Event(ts: now.addingTimeInterval(-50), kind: "snapshot", fields: ["note": "gateway 198.51.100.7 at /Users/someone/x"]))
+        writer.append(
+            Event(
+                ts: now.addingTimeInterval(-50), kind: "snapshot",
+                fields: ["note": "gateway 198.51.100.7 at /Users/someone/x"]))
         let out = dir.appendingPathComponent("bundle/out.tar.gz")
         let result = try LogExporter.export(paths: paths, since: now.addingTimeInterval(-3600), out: out)
         #expect(result.events == 2)

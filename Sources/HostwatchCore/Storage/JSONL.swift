@@ -75,7 +75,9 @@ public enum JSONLReader {
             collected = parse(data).events + collected
             if collected.count >= count { break }
         }
-        return Array(sortedStable(collected).suffix(max(0, count)))
+        // Newest by position in the log, not by timestamp: records are appended in the order they happened, and a
+        // record can carry an earlier timestamp than one written before it (events reported late by the OS).
+        return Array(collected.suffix(max(0, count)))
     }
 }
 

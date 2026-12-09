@@ -58,7 +58,9 @@ public final class Recorder: @unchecked Sendable {
     func handle(_ event: Event) {
         var snapshotReason: String?
         lock.withLock {
-            writer.append(event)
+            // recorder_stopped must be the final line of the log. Seeing it makes the detector close an open
+            // outage, and that derived "outage end" record is written just before it.
+            if event.kind != "recorder_stopped" { writer.append(event) }
             rollDayIfNeeded()
             if event.kind == "probe_round" { state.lastProbeRound = ProbeRoundSummary(event: event) }
             for t in detector.ingest(event) {
@@ -92,6 +94,7 @@ public final class Recorder: @unchecked Sendable {
             } else {
                 state.outage = .none
             }
+            if event.kind == "recorder_stopped" { writer.append(event) }
         }
         if let reason = snapshotReason {
             let s = sink
