@@ -47,7 +47,7 @@ public final class Recorder: @unchecked Sendable {
     }
 
     public func requestStop() { lock.withLock { stopRequested = true } }
-    private var shouldStop: Bool { lock.withLock { stopRequested } }
+    private var shouldStop: Bool { StopSignal.requested || lock.withLock { stopRequested } }
 
     public var currentState: RecorderState { lock.withLock { state } }
 

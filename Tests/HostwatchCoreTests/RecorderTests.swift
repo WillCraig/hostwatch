@@ -242,9 +242,9 @@ import Testing
 @Suite struct ExportTests {
     @Test func redactorMasksAddressesPathsAndHostnames() {
         let input =
-            #"gw 192.168.1.1 mac aa:bb:cc:dd:ee:ff v6 fe80::1%en0 and 2001:db8:85a3:0:0:8a2e:370:7334 path /Users/someone/Library host my-mac.local ts 2026-01-01T12:00:00.000-05:00"#
+            #"gw 192.0.2.1 mac aa:bb:cc:dd:ee:ff v6 fe80::1%en0 and 2001:db8:85a3:0:0:8a2e:370:7334 path /Users/someone/Library host my-mac.local ts 2026-01-01T12:00:00.000-05:00"#
         let out = Redactor.redact(input)
-        #expect(!out.contains("192.168"))
+        #expect(!out.contains("192.0.2.1"))
         #expect(!out.contains("aa:bb"))
         #expect(!out.contains("fe80"))
         #expect(!out.contains("2001:db8"))
@@ -261,7 +261,7 @@ import Testing
         let writer = JSONLWriter(dir: paths.logsDir)
         let now = Date()
         writer.append(Event(ts: now.addingTimeInterval(-60), kind: "recorder_started", fields: ["interval": 15]))
-        writer.append(Event(ts: now.addingTimeInterval(-50), kind: "snapshot", fields: ["note": "gateway 10.0.0.1 at /Users/someone/x"]))
+        writer.append(Event(ts: now.addingTimeInterval(-50), kind: "snapshot", fields: ["note": "gateway 198.51.100.7 at /Users/someone/x"]))
         let out = dir.appendingPathComponent("bundle/out.tar.gz")
         let result = try LogExporter.export(paths: paths, since: now.addingTimeInterval(-3600), out: out)
         #expect(result.events == 2)
@@ -276,7 +276,7 @@ import Testing
         tar.waitUntilExit()
         #expect(tar.terminationStatus == 0)
         let events = try String(contentsOf: extract.appendingPathComponent("events.jsonl"), encoding: .utf8)
-        #expect(!events.contains("10.0.0.1"))
+        #expect(!events.contains("198.51.100.7"))
         #expect(!events.contains("someone"))
         let manifest = try String(contentsOf: extract.appendingPathComponent("MANIFEST.json"), encoding: .utf8)
         #expect(manifest.contains("\"redacted\" : true"))

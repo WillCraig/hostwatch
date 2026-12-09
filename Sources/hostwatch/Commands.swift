@@ -283,15 +283,7 @@ struct Run: ParsableCommand {
         let recorder = Recorder(
             collectors: set, writer: JSONLWriter(dir: paths.logsDir, limits: limits), stateStore: StateStore(url: paths.stateFile),
             logDir: paths.logsDir, config: RecorderConfig(interval: interval, failThreshold: failThreshold))
-        var sources: [DispatchSourceSignal] = []
-        for sig in [SIGTERM, SIGINT] {
-            signal(sig, SIG_IGN)
-            let s = DispatchSource.makeSignalSource(signal: sig, queue: .main)
-            s.setEventHandler { recorder.requestStop() }
-            s.resume()
-            sources.append(s)
-        }
-        signal(SIGHUP, SIG_IGN)
+        StopSignal.install()
         Task {
             await recorder.run()
             try? FileManager.default.removeItem(at: paths.pidFile)
@@ -301,6 +293,6 @@ struct Run: ParsableCommand {
         // NSWorkspace sleep/wake notifications need the main run loop. The timer keeps the loop alive.
         let keepAlive = Timer.scheduledTimer(withTimeInterval: 3600, repeats: true) { _ in }
         RunLoop.main.run()
-        _ = (sources, keepAlive)
+        _ = keepAlive
     }
 }

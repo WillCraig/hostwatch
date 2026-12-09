@@ -198,7 +198,8 @@ final class CLITests: XCTestCase {
 
         // A clean stop leaves a closing record in the log.
         let last = try run(["tail", "-n", "1", "--json"])
-        XCTAssertTrue(last.out.contains("recorder_stopped"))
+        XCTAssertEqual(stop.json?["forced"] as? Bool, false, "stop should be graceful, not SIGKILL")
+        XCTAssertTrue(last.out.contains("recorder_stopped"), "last event should be recorder_stopped, got: \(last.out)")
     }
 
     func testRestartAfterStopWorks() throws {
