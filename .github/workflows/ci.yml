@@ -33,14 +33,14 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - name: macos-14 / Xcode 16
-            os: macos-14
-            xcode: "16.x"
           - name: macos-15 / Xcode 16
             os: macos-15
             xcode: "16.x"
           - name: macos-15 / latest Xcode
             os: macos-15
+            xcode: latest-stable
+          - name: macos-26 / latest Xcode
+            os: macos-26
             xcode: latest-stable
     steps:
       - uses: actions/checkout@v4

@@ -130,7 +130,7 @@ Tests never touch the real network, Wi-Fi or `pmset`. Every probe and collector 
 against loopback sockets and URL protocol stubs. Golden files under `Tests/HostwatchCoreTests/Fixtures` pin the summary and
 status JSON; regenerate them with `UPDATE_GOLDEN=1 swift test` and review the diff.
 
-CI runs on GitHub-hosted macOS runners only: lint, a macOS 14/15 build and test matrix with a coverage gate, thread and address
+CI runs on GitHub-hosted macOS runners only: lint, a macOS 15 and 26 build and test matrix (macOS 14 is the minimum supported OS, but GitHub no longer offers a macOS 14 runner) with a coverage gate, thread and address
 sanitizers, an app-bundle verification job, and CodeQL. Pushing a `v*` tag builds a universal binary and a zipped app.
 
 ### Adding a collector
