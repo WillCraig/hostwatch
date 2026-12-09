@@ -1,0 +1,117 @@
+{
+  "cause_counts" : {
+    "dns_only" : 1,
+    "roam" : 1,
+    "sleep" : 1,
+    "wake" : 1
+  },
+  "corrupt_lines" : 0,
+  "drop_count" : 3,
+  "events" : 89,
+  "from" : "2026-01-01T12:00:00.000Z",
+  "gap_count" : 1,
+  "gap_seconds" : 615,
+  "kind_counts" : {
+    "dns_only" : 1,
+    "wan_down" : 2
+  },
+  "observed_seconds" : 1250,
+  "outage_seconds" : 165,
+  "outages" : [
+    {
+      "causes" : [
+        "sleep",
+        "wake"
+      ],
+      "duration_seconds" : 60,
+      "end" : "2026-01-01T12:06:00.000Z",
+      "ended_by" : "recovered",
+      "kind" : "wan_down",
+      "ongoing" : false,
+      "start" : "2026-01-01T12:05:00.000Z"
+    },
+    {
+      "causes" : [
+        "roam"
+      ],
+      "duration_seconds" : 45,
+      "end" : "2026-01-01T12:10:45.000Z",
+      "ended_by" : "recovered",
+      "kind" : "wan_down",
+      "ongoing" : false,
+      "start" : "2026-01-01T12:10:00.000Z"
+    },
+    {
+      "causes" : [
+        "dns_only"
+      ],
+      "duration_seconds" : 60,
+      "end" : "2026-01-01T12:16:00.000Z",
+      "ended_by" : "recovered",
+      "kind" : "dns_only",
+      "ongoing" : false,
+      "start" : "2026-01-01T12:15:00.000Z"
+    }
+  ],
+  "probes" : [
+    {
+      "errors" : {
+        "dns_failed" : 11
+      },
+      "failure_percent" : 13.25,
+      "failures" : 11,
+      "name" : "dns_lookup",
+      "p50_ms" : 15,
+      "p95_ms" : 15,
+      "samples" : 83
+    },
+    {
+      "errors" : {
+
+      },
+      "failure_percent" : 0,
+      "failures" : 0,
+      "name" : "gateway_ping",
+      "p50_ms" : 3,
+      "p95_ms" : 3,
+      "samples" : 83
+    },
+    {
+      "errors" : {
+        "timeout" : 11
+      },
+      "failure_percent" : 13.25,
+      "failures" : 11,
+      "name" : "https_example",
+      "p50_ms" : 80,
+      "p95_ms" : 80,
+      "samples" : 83
+    },
+    {
+      "errors" : {
+        "timeout" : 7
+      },
+      "failure_percent" : 8.43,
+      "failures" : 7,
+      "name" : "tcp_1.1.1.1",
+      "p50_ms" : 20,
+      "p95_ms" : 20,
+      "samples" : 83
+    },
+    {
+      "errors" : {
+        "timeout" : 11
+      },
+      "failure_percent" : 13.25,
+      "failures" : 11,
+      "name" : "tunnel_edge",
+      "p50_ms" : 30,
+      "p95_ms" : 30,
+      "samples" : 83
+    }
+  ],
+  "schema" : 1,
+  "sessions" : 1,
+  "to" : "2026-01-01T12:31:05.000Z",
+  "uptime_percent" : 86.8
+}

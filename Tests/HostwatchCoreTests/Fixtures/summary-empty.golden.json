@@ -1,0 +1,23 @@
+{
+  "cause_counts" : {
+
+  },
+  "corrupt_lines" : 0,
+  "drop_count" : 0,
+  "events" : 0,
+  "gap_count" : 0,
+  "gap_seconds" : 0,
+  "kind_counts" : {
+
+  },
+  "observed_seconds" : 0,
+  "outage_seconds" : 0,
+  "outages" : [
+
+  ],
+  "probes" : [
+
+  ],
+  "schema" : 1,
+  "sessions" : 0
+}

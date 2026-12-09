@@ -1,0 +1,100 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    name: Lint
+    runs-on: macos-15
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+      - name: swift-format lint
+        run: ./script/ci.sh lint
+
+  test:
+    name: Test (${{ matrix.name }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: macos-15 / Xcode 16
+            os: macos-15
+            xcode: "16.x"
+          - name: macos-15 / latest Xcode
+            os: macos-15
+            xcode: latest-stable
+          - name: macos-26 / latest Xcode
+            os: macos-26
+            xcode: latest-stable
+    steps:
+      - uses: actions/checkout@v4
+      - uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: ${{ matrix.xcode }}
+      - name: Toolchain
+        run: |
+          xcodebuild -version
+          swift --version
+      - name: Build (strict concurrency, warnings as errors)
+        run: ./script/ci.sh build
+      - name: Test with coverage gate
+        run: ./script/ci.sh coverage
+      - name: Upload coverage report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-${{ strategy.job-index }}
+          path: coverage/
+          if-no-files-found: ignore
+
+  sanitizers:
+    name: ${{ matrix.sanitizer }} sanitizer
+    runs-on: macos-15
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        sanitizer: [thread, address]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+      - name: Test under ${{ matrix.sanitizer }} sanitizer
+        run: swift test --sanitize=${{ matrix.sanitizer }}
+
+  app-bundle:
+    name: App bundle
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+      - name: Bundle HostwatchBar.app (ad-hoc signed)
+        run: ./script/bundle-app.sh
+      - name: Verify Info.plist and signature
+        run: ./script/verify-app.sh
+      - name: Zip app
+        run: ditto -c -k --keepParent build-app/HostwatchBar.app HostwatchBar.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: HostwatchBar-app
+          path: HostwatchBar.zip
