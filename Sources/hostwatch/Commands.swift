@@ -279,10 +279,13 @@ struct Run: ParsableCommand {
             throw Output.fail("bad_collectors", "unknown collector set '\(collectors)'", json: g.json, exit: Exit.usage)
         }
         try "\(getpid())\n".write(to: paths.pidFile, atomically: true, encoding: .utf8)
+        // A stale request from a previous run must not stop this one.
+        try? FileManager.default.removeItem(at: paths.stopRequestFile)
         let limits = JSONLWriter.Limits(maxFileBytes: maxFileMB * 1024 * 1024, maxTotalBytes: maxTotalMB * 1024 * 1024)
         let recorder = Recorder(
             collectors: set, writer: JSONLWriter(dir: paths.logsDir, limits: limits), stateStore: StateStore(url: paths.stateFile),
-            logDir: paths.logsDir, config: RecorderConfig(interval: interval, failThreshold: failThreshold))
+            logDir: paths.logsDir, config: RecorderConfig(interval: interval, failThreshold: failThreshold),
+            stopRequestFile: paths.stopRequestFile)
         StopSignal.install()
         Task {
             await recorder.run()

@@ -17,6 +17,7 @@ public final class Recorder: @unchecked Sendable {
     private let writer: EventWriter
     private let stateStore: StateStore
     private let logDir: URL
+    private let stopRequestFile: URL?
     private let config: RecorderConfig
     private let now: Now
     private let pid: Int32
@@ -29,12 +30,14 @@ public final class Recorder: @unchecked Sendable {
 
     public init(
         collectors: [Collector], writer: EventWriter, stateStore: StateStore, logDir: URL,
-        config: RecorderConfig = RecorderConfig(), pid: Int32 = getpid(), now: @escaping Now = { Date() }
+        config: RecorderConfig = RecorderConfig(), pid: Int32 = getpid(), now: @escaping Now = { Date() },
+        stopRequestFile: URL? = nil
     ) {
         self.collectors = collectors
         self.writer = writer
         self.stateStore = stateStore
         self.logDir = logDir
+        self.stopRequestFile = stopRequestFile
         self.config = config
         self.now = now
         self.pid = pid
@@ -47,7 +50,11 @@ public final class Recorder: @unchecked Sendable {
     }
 
     public func requestStop() { lock.withLock { stopRequested = true } }
-    private var shouldStop: Bool { StopSignal.requested || lock.withLock { stopRequested } }
+    private var shouldStop: Bool {
+        if StopSignal.requested || lock.withLock({ stopRequested }) { return true }
+        if let f = stopRequestFile, FileManager.default.fileExists(atPath: f.path) { return true }
+        return false
+    }
 
     public var currentState: RecorderState { lock.withLock { state } }
 

@@ -66,11 +66,13 @@ import Testing
     @Test func raceTimeoutGivesUpOnBlockedWork() async {
         let start = Date()
         let v = await raceTimeout(0.1, fallback: "fallback") {
-            Thread.sleep(forTimeInterval: 1)
+            Thread.sleep(forTimeInterval: 6)
             return "late"
         }
         #expect(v == "fallback")
-        #expect(Date().timeIntervalSince(start) < 0.9)
+        // Generous bound: sanitizer builds on shared runners can delay timers by a second or more. Waiting for the
+        // blocked work would take 6 s, so this still fails if the timeout is not honoured.
+        #expect(Date().timeIntervalSince(start) < 4)
     }
 
     @Test func httpsProbeClassifiesStubbedResponses() async {

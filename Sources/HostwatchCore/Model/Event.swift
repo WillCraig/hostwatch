@@ -178,6 +178,8 @@ public struct HostwatchPaths: Equatable, Sendable {
     public var pidFile: URL { stateDir.appendingPathComponent("hostwatch.pid") }
     public var lockFile: URL { stateDir.appendingPathComponent("hostwatch.lock") }
     public var daemonOutFile: URL { stateDir.appendingPathComponent("daemon.out") }
+    /// Created by stop; the recorder polls for it, so stopping does not depend on signal delivery.
+    public var stopRequestFile: URL { stateDir.appendingPathComponent("stop.request") }
     public var snapshotsDir: URL { logsDir.appendingPathComponent("snapshots", isDirectory: true) }
 
     public func createDirectories() throws {

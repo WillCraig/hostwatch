@@ -90,6 +90,7 @@ public enum RecorderControl {
     public static func stop(paths: HostwatchPaths, timeout: TimeInterval = 10) throws -> StopOutcome {
         guard isRunning(paths: paths), let pid = recordedPID(paths: paths) else { throw ControlError.notRunning }
         let begun = Date()
+        try? Data().write(to: paths.stopRequestFile)
         kill(pid, SIGTERM)
         var forced = false
         while isRunning(paths: paths) {
@@ -105,6 +106,7 @@ public enum RecorderControl {
             st.stoppedAt = Date()
             try? StateStore(url: paths.stateFile).write(st)
         }
+        try? FileManager.default.removeItem(at: paths.stopRequestFile)
         return StopOutcome(stopped: true, pid: pid, forced: forced, waitedSeconds: SummaryBuilder.round(Date().timeIntervalSince(begun)))
     }
 
