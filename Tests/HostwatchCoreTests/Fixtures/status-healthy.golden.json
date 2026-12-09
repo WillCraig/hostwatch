@@ -1,0 +1,46 @@
+{
+  "collectors" : [
+    "path",
+    "probes"
+  ],
+  "interval" : 15,
+  "last_drop_at" : "2026-01-01T12:05:00.000Z",
+  "last_drop_duration_seconds" : 60,
+  "last_probe_round" : {
+    "at" : "2026-01-01T12:09:50.000Z",
+    "classification" : "ok",
+    "fail_count" : 0,
+    "ok_count" : 3,
+    "probes" : [
+      {
+        "ms" : 3.2,
+        "name" : "gateway_ping",
+        "ok" : true
+      },
+      {
+        "ms" : 21.5,
+        "name" : "tcp_1.1.1.1",
+        "ok" : true
+      }
+    ]
+  },
+  "last_tick_age_seconds" : 10,
+  "last_tick_at" : "2026-01-01T12:09:50.000Z",
+  "log_dir" : "/tmp/hostwatch-fixture/logs",
+  "now" : "2026-01-01T12:10:00.000Z",
+  "outage" : {
+    "active" : false,
+    "causes" : [
+
+    ]
+  },
+  "pid" : 4242,
+  "running" : true,
+  "schema" : 1,
+  "stale" : false,
+  "started_at" : "2026-01-01T12:00:00.000Z",
+  "state_file" : "/tmp/hostwatch-fixture/state/state.json",
+  "today_drops" : 2,
+  "uptime_seconds" : 600,
+  "version" : "0.1.0"
+}
