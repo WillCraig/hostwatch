@@ -1,0 +1,19 @@
+{
+  "collectors" : [
+
+  ],
+  "log_dir" : "/tmp/hostwatch-fixture/logs",
+  "now" : "2026-01-01T12:10:00.000Z",
+  "outage" : {
+    "active" : false,
+    "causes" : [
+
+    ]
+  },
+  "running" : false,
+  "schema" : 1,
+  "stale" : false,
+  "state_file" : "/tmp/hostwatch-fixture/state/state.json",
+  "today_drops" : 0,
+  "version" : "0.1.0"
+}

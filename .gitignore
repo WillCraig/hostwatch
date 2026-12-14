@@ -1,0 +1,25 @@
+# SwiftPM and Xcode
+.build/
+.swiftpm/
+DerivedData/
+*.xcodeproj
+xcuserdata/
+
+# Build output kept out of git
+build-app/
+bin/
+coverage/
+dist/
+
+# Runtime data: never commit real logs
+*.jsonl
+*.log
+logs/
+state.json
+daemon.out
+*.pid
+*.lock
+*.tar.gz
+snapshots/
+
+.DS_Store

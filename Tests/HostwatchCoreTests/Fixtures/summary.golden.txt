@@ -1,0 +1,22 @@
+hostwatch summary
+window:   2026-01-01T12:00:00.000Z to 2026-01-01T12:31:05.000Z
+observed: 20m 50s (1 recording session, 1 gap of sleep or pause excluded)
+uptime:   86.80%
+drops:    3 totalling 2m 45s
+
+outages:
+  1. 2026-01-01T12:05:00.000Z  1m 0s  wan_down  [ended by recovered]
+     preceded by: sleep, wake
+  2. 2026-01-01T12:10:00.000Z  45s  wan_down  [ended by recovered]
+     preceded by: roam
+  3. 2026-01-01T12:15:00.000Z  1m 0s  dns_only  [ended by recovered]
+     preceded by: dns_only
+
+causes: dns_only=1, roam=1, sleep=1, wake=1
+
+probes:
+  dns_lookup: 83 samples, 11 failed (13.2%), p50 15ms, p95 15ms
+  gateway_ping: 83 samples, 0 failed (0.0%), p50 3ms, p95 3ms
+  https_example: 83 samples, 11 failed (13.2%), p50 80ms, p95 80ms
+  tcp_1.1.1.1: 83 samples, 7 failed (8.4%), p50 20ms, p95 20ms
+  tunnel_edge: 83 samples, 11 failed (13.2%), p50 30ms, p95 30ms
